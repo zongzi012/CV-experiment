@@ -1,10 +1,10 @@
-# 实验六：Inception网络
+# 实验六：基于Inception的Fashion-MNIST图像分类
 ### 202410315012-张连艺
 
 ## 一、实验目的
 1. 了解 Inception-v3 的主要网络结构，认识卷积层、批量归一化层和 Inception 多分支模块在图像特征提取中的作用。
 2. 使用 Fashion-MNIST 数据集完成图像分类，熟悉数据预处理、数据加载、模型训练、测试和结果可视化流程。
-3. 将 ImageNet 预训练权重迁移到新的十分类任务中，并与随机初始化模型的训练结果进行对比，理解迁移学习在小规模数据和有限训练轮次下的作用。
+
 
 ## 二、实验内容
 ### 1.实验环境导入必要库
@@ -37,7 +37,7 @@ device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 ```
 
 ### 3.预处理并加载数据
-Fashion-MNIST 图像原始尺寸为 `28×28`、单通道，包含 10 个类别。Inception-v3 的输入为 `3×299×299`，因此代码将图像缩放到 299 像素，并转换为 3 通道。为降低实验计算量，训练集和测试集各随机抽取十分之一：训练子集约 6,000 张图像，测试子集约 1,000 张图像。随机数生成器使用固定种子 `42`，因此抽样索引可以复现。
+Fashion-MNIST 图像原始尺寸为 `28×28`、单通道，包含 10 个类别。Inception-v3 的输入为 `3×299×299`，因此代码将图像缩放到 299 像素，并转换为 3 通道。为降低实验计算量，训练集和测试集各随机抽取二十分之一：训练子集约 6,000 张图像，测试子集约 1,000 张图像。随机数生成器使用固定种子 `42`，因此抽样索引可以复现。
 
 ```python
 # ----1.数据:Fashion-MNIST 3x299x299,仅取20%----
@@ -114,24 +114,34 @@ for epoch in range(epochs):
 原报告记录的预训练模型结果如下。
 
 ### 6.可视化训练结果
-代码将每轮测试损失和准确率绘制在两张子图中，并保存到 `res/1.png`。
+代码将每轮测试损失和准确率绘制在两张子图中，并保存到 `res1.png`。
 
 ```python
 plt.figure(figsize=(10,4))
 # Loss 曲线
 plt.subplot(1,2,1)
 plt.plot(losses, marker='o')
-plt.title("Test Loss Curve")
+plt.title("Loss Curve")
 plt.xlabel("Epoch")
 plt.ylabel("Loss")
 # Accuracy 曲线
 plt.subplot(1,2,2)
 plt.plot(accs, marker='o')
-plt.title("Test Accuracy Curve")
+plt.title("Accuracy Curve")
 plt.xlabel("Epoch")
 plt.ylabel("Accuracy")
 plt.tight_layout()
-plt.savefig("res/1.png")
+plt.savefig("res1.png")
 plt.show()
 ```
+
+## 三、实验结果与分析
+
+1. **模型结构。** 模型摘要展示了 Inception-v3 中基础卷积模块与 Inception 多分支模块的组合。最后的全连接层由原来的 ImageNet 分类输出改为 10 类，符合 Fashion-MNIST 标签数量。
+2. **预训练模型训练表现。** 单独记录的预训练实验中，测试准确率从第 0 轮的 `86.40%` 上升到第 9 轮的 `92.10%`，第 8 轮达到 `92.40%`。损失和准确率有波动，但总体表现较好。测试子集只有约 1,000 张图像，模型参数更新也会改变每轮的预测结果，因此曲线不必严格单调。
+
+## 四、实验总结
+本实验完成了从 Fashion-MNIST 数据预处理、Inception-v3 预训练模型加载、分类层替换，到训练、评估和绘图的完整流程。通过查看网络摘要，可以把卷积特征提取、批量归一化和 Inception 并行分支与模型整体结构联系起来；通过与随机初始化模型的日志对比，可以观察到在本次有限数据和训练轮数下，预训练模型起步更快、最终测试准确率更高。
+
+实验也表明，结果解释需要结合预处理、数据划分和超参数设置。后续若进一步提高实验严谨性，应使用与预训练权重匹配的输入归一化方式，分离验证集与测试集，并通过多次重复实验评估结果稳定性。
 

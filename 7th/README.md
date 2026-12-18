@@ -94,7 +94,86 @@ summary(model, input_size=(3, 224, 224))
 
 ```
 输出：
-
+    Layer (type)               Output Shape         Param #
+================================================================
+            Conv2d-1         [-1, 64, 112, 112]           9,408
+       BatchNorm2d-2         [-1, 64, 112, 112]             128
+              ReLU-3         [-1, 64, 112, 112]               0
+         MaxPool2d-4           [-1, 64, 56, 56]               0
+            Conv2d-5           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-6           [-1, 64, 56, 56]             128
+              ReLU-7           [-1, 64, 56, 56]               0
+            Conv2d-8           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-9           [-1, 64, 56, 56]             128
+             ReLU-10           [-1, 64, 56, 56]               0
+       BasicBlock-11           [-1, 64, 56, 56]               0
+           Conv2d-12           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-13           [-1, 64, 56, 56]             128
+             ReLU-14           [-1, 64, 56, 56]               0
+           Conv2d-15           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-16           [-1, 64, 56, 56]             128
+             ReLU-17           [-1, 64, 56, 56]               0
+       BasicBlock-18           [-1, 64, 56, 56]               0
+           Conv2d-19          [-1, 128, 28, 28]          73,728
+      BatchNorm2d-20          [-1, 128, 28, 28]             256
+             ReLU-21          [-1, 128, 28, 28]               0
+           Conv2d-22          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-23          [-1, 128, 28, 28]             256
+           Conv2d-24          [-1, 128, 28, 28]           8,192
+      BatchNorm2d-25          [-1, 128, 28, 28]             256
+             ReLU-26          [-1, 128, 28, 28]               0
+       BasicBlock-27          [-1, 128, 28, 28]               0
+           Conv2d-28          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-29          [-1, 128, 28, 28]             256
+             ReLU-30          [-1, 128, 28, 28]               0
+           Conv2d-31          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-32          [-1, 128, 28, 28]             256
+             ReLU-33          [-1, 128, 28, 28]               0
+       BasicBlock-34          [-1, 128, 28, 28]               0
+           Conv2d-35          [-1, 256, 14, 14]         294,912
+      BatchNorm2d-36          [-1, 256, 14, 14]             512
+             ReLU-37          [-1, 256, 14, 14]               0
+           Conv2d-38          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-39          [-1, 256, 14, 14]             512
+           Conv2d-40          [-1, 256, 14, 14]          32,768
+      BatchNorm2d-41          [-1, 256, 14, 14]             512
+             ReLU-42          [-1, 256, 14, 14]               0
+       BasicBlock-43          [-1, 256, 14, 14]               0
+           Conv2d-44          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-45          [-1, 256, 14, 14]             512
+             ReLU-46          [-1, 256, 14, 14]               0
+           Conv2d-47          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-48          [-1, 256, 14, 14]             512
+             ReLU-49          [-1, 256, 14, 14]               0
+       BasicBlock-50          [-1, 256, 14, 14]               0
+           Conv2d-51            [-1, 512, 7, 7]       1,179,648
+      BatchNorm2d-52            [-1, 512, 7, 7]           1,024
+             ReLU-53            [-1, 512, 7, 7]               0
+           Conv2d-54            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-55            [-1, 512, 7, 7]           1,024
+           Conv2d-56            [-1, 512, 7, 7]         131,072
+      BatchNorm2d-57            [-1, 512, 7, 7]           1,024
+             ReLU-58            [-1, 512, 7, 7]               0
+       BasicBlock-59            [-1, 512, 7, 7]               0
+           Conv2d-60            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-61            [-1, 512, 7, 7]           1,024
+             ReLU-62            [-1, 512, 7, 7]               0
+           Conv2d-63            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-64            [-1, 512, 7, 7]           1,024
+             ReLU-65            [-1, 512, 7, 7]               0
+       BasicBlock-66            [-1, 512, 7, 7]               0
+AdaptiveAvgPool2d-67            [-1, 512, 1, 1]               0
+           Linear-68                   [-1, 10]           5,130
+================================================================
+Total params: 11,181,642
+Trainable params: 11,181,642
+Non-trainable params: 0
+----------------------------------------------------------------
+Input size (MB): 0.57
+Forward/backward pass size (MB): 62.79
+Params size (MB): 42.65
+Estimated Total Size (MB): 106.01
+----------------------------------------------------------------
 
 ```
 打印出的网络信息可以看出，ResNet-18 保留了标准的特征提取主干。网络输入为三通道 224×224 的图像，最开始经过基础特征提取模块，之后串联 8 个 BasicBlock 残差模块。每个残差模块内部包含卷积、归一化和激活操作。随着特征向前传递，通道数量不断增加，图像的空间尺寸不断缩小，逐步提取更高层次的语义特征。网络末端经过池化后接入自定义全连接层，输出分类结果。
@@ -144,16 +223,16 @@ for epoch in range(epochs):
 
 ```
 输出结果：
-Epoch [1/10]  Loss: 0.3548  Acc: 0.8820
-Epoch [2/10]  Loss: 0.2839  Acc: 0.9075
-Epoch [3/10]  Loss: 0.2578  Acc: 0.9120
-Epoch [4/10]  Loss: 0.2396  Acc: 0.9165
-Epoch [5/10]  Loss: 0.2322  Acc: 0.9235
-Epoch [6/10]  Loss: 0.2252  Acc: 0.9275
-Epoch [7/10]  Loss: 0.2258  Acc: 0.9280
-Epoch [8/10]  Loss: 0.2327  Acc: 0.9240
-Epoch [9/10]  Loss: 0.2393  Acc: 0.9285
-Epoch [10/10]  Loss: 0.2451  Acc: 0.9270
+Epoch [1/10]   Loss: 0.2836  Acc: 0.9215
+Epoch [2/10]   Loss: 0.2850  Acc: 0.9175
+Epoch [3/10]   Loss: 0.2905  Acc: 0.9195
+Epoch [4/10]   Loss: 0.3014  Acc: 0.9220
+Epoch [5/10]   Loss: 0.3193  Acc: 0.9180
+Epoch [6/10]   Loss: 0.3218  Acc: 0.9200
+Epoch [7/10]   Loss: 0.3025  Acc: 0.9250
+Epoch [8/10]   Loss: 0.3141  Acc: 0.9205
+Epoch [9/10]   Loss: 0.3251  Acc: 0.9240
+Epoch [10/10]   Loss: 0.3305  Acc: 0.9245
 ```
 
 ### 6.可视化训练结果
@@ -175,11 +254,11 @@ plt.xlabel("Epoch")
 plt.ylabel("Accuracy")
 
 plt.tight_layout()
-plt.savefig("res/resnet18_loss_acc.png")
+plt.savefig("resnet18_loss_acc.png")
 plt.show()
 ```
 
-<img width="1000" height="400" alt="resnet18_loss_acc" src="https://github.com/user-attachments/assets/ae38c1cb-afe6-4adc-83a2-d1064ab10631" />
+<img width="1000" height="400" alt="resnet18_loss_acc" src="https://github.com/user-attachments/assets/740681f1-274a-4dfe-8a46-85c0e24e4f3c" />
 
 
 ### 7.混淆矩阵
@@ -203,11 +282,12 @@ plt.xlabel("Predicted Label")
 plt.ylabel("True Label")
 plt.title("Confusion Matrix")
 plt.tight_layout()
-plt.savefig("res/resnet18_confusion_matrix.png")
+plt.savefig("resnet18_confusion_matrix.png")
 plt.show()
 ```
 
-<img width="800" height="600" alt="resnet18_confusion_matrix" src="https://github.com/user-attachments/assets/1424c305-4d08-4995-84c0-2aa428de213a" />
+<img width="800" height="600" alt="resnet18_confusion_matrix" src="https://github.com/user-attachments/assets/baeb87f5-b7a8-4f5c-b9a8-64f38c78765e" />
+
 
 ### 8.迁移学习对比
 
@@ -324,7 +404,202 @@ Epoch [8/10]  Loss: 0.4234  Acc: 0.8760    |  Epoch [8/10]  Loss: 0.2926  Acc: 0
 Epoch [9/10]  Loss: 0.5127  Acc: 0.8530    |  Epoch [9/10]  Loss: 0.2872  Acc: 0.9040
 Epoch [10/10]  Loss: 0.5847  Acc: 0.8610   |  Epoch [10/10]  Loss: 0.3030  Acc: 0.9090
 ```
-<img width="1400" height="500" alt="resnet18_loss_acc_comparison" src="https://github.com/user-attachments/assets/14f8df90-9aa9-4868-ba0a-04af332d6951" />
+
+```
+输出结果：
+=== 不使用预训练权重 ===
+
+模型结构摘要:
+----------------------------------------------------------------
+        Layer (type)               Output Shape         Param #
+================================================================
+            Conv2d-1         [-1, 64, 112, 112]           9,408
+       BatchNorm2d-2         [-1, 64, 112, 112]             128
+              ReLU-3         [-1, 64, 112, 112]               0
+         MaxPool2d-4           [-1, 64, 56, 56]               0
+            Conv2d-5           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-6           [-1, 64, 56, 56]             128
+              ReLU-7           [-1, 64, 56, 56]               0
+            Conv2d-8           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-9           [-1, 64, 56, 56]             128
+             ReLU-10           [-1, 64, 56, 56]               0
+       BasicBlock-11           [-1, 64, 56, 56]               0
+           Conv2d-12           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-13           [-1, 64, 56, 56]             128
+             ReLU-14           [-1, 64, 56, 56]               0
+           Conv2d-15           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-16           [-1, 64, 56, 56]             128
+             ReLU-17           [-1, 64, 56, 56]               0
+       BasicBlock-18           [-1, 64, 56, 56]               0
+           Conv2d-19          [-1, 128, 28, 28]          73,728
+      BatchNorm2d-20          [-1, 128, 28, 28]             256
+             ReLU-21          [-1, 128, 28, 28]               0
+           Conv2d-22          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-23          [-1, 128, 28, 28]             256
+           Conv2d-24          [-1, 128, 28, 28]           8,192
+      BatchNorm2d-25          [-1, 128, 28, 28]             256
+             ReLU-26          [-1, 128, 28, 28]               0
+       BasicBlock-27          [-1, 128, 28, 28]               0
+           Conv2d-28          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-29          [-1, 128, 28, 28]             256
+             ReLU-30          [-1, 128, 28, 28]               0
+           Conv2d-31          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-32          [-1, 128, 28, 28]             256
+             ReLU-33          [-1, 128, 28, 28]               0
+       BasicBlock-34          [-1, 128, 28, 28]               0
+           Conv2d-35          [-1, 256, 14, 14]         294,912
+      BatchNorm2d-36          [-1, 256, 14, 14]             512
+             ReLU-37          [-1, 256, 14, 14]               0
+           Conv2d-38          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-39          [-1, 256, 14, 14]             512
+           Conv2d-40          [-1, 256, 14, 14]          32,768
+      BatchNorm2d-41          [-1, 256, 14, 14]             512
+             ReLU-42          [-1, 256, 14, 14]               0
+       BasicBlock-43          [-1, 256, 14, 14]               0
+           Conv2d-44          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-45          [-1, 256, 14, 14]             512
+             ReLU-46          [-1, 256, 14, 14]               0
+           Conv2d-47          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-48          [-1, 256, 14, 14]             512
+             ReLU-49          [-1, 256, 14, 14]               0
+       BasicBlock-50          [-1, 256, 14, 14]               0
+           Conv2d-51            [-1, 512, 7, 7]       1,179,648
+      BatchNorm2d-52            [-1, 512, 7, 7]           1,024
+             ReLU-53            [-1, 512, 7, 7]               0
+           Conv2d-54            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-55            [-1, 512, 7, 7]           1,024
+           Conv2d-56            [-1, 512, 7, 7]         131,072
+      BatchNorm2d-57            [-1, 512, 7, 7]           1,024
+             ReLU-58            [-1, 512, 7, 7]               0
+       BasicBlock-59            [-1, 512, 7, 7]               0
+           Conv2d-60            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-61            [-1, 512, 7, 7]           1,024
+             ReLU-62            [-1, 512, 7, 7]               0
+           Conv2d-63            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-64            [-1, 512, 7, 7]           1,024
+             ReLU-65            [-1, 512, 7, 7]               0
+       BasicBlock-66            [-1, 512, 7, 7]               0
+AdaptiveAvgPool2d-67            [-1, 512, 1, 1]               0
+           Linear-68                   [-1, 10]           5,130
+================================================================
+Total params: 11,181,642
+Trainable params: 11,181,642
+Non-trainable params: 0
+----------------------------------------------------------------
+Input size (MB): 0.57
+Forward/backward pass size (MB): 62.79
+Params size (MB): 42.65
+Estimated Total Size (MB): 106.01
+----------------------------------------------------------------
+Epoch [1/10]  Loss: 2.2871  Acc: 0.4980
+Epoch [2/10]  Loss: 0.5343  Acc: 0.8180
+Epoch [3/10]  Loss: 0.8466  Acc: 0.7320
+Epoch [4/10]  Loss: 0.4920  Acc: 0.8260
+Epoch [5/10]  Loss: 0.4555  Acc: 0.8410
+Epoch [6/10]  Loss: 0.3628  Acc: 0.8600
+Epoch [7/10]  Loss: 0.3931  Acc: 0.8640
+Epoch [8/10]  Loss: 0.4092  Acc: 0.8440
+Epoch [9/10]  Loss: 0.3722  Acc: 0.8770
+Epoch [10/10]  Loss: 0.4032  Acc: 0.8740
+
+=== 使用预训练权重 ===
+
+模型结构摘要:
+----------------------------------------------------------------
+        Layer (type)               Output Shape         Param #
+================================================================
+            Conv2d-1         [-1, 64, 112, 112]           9,408
+       BatchNorm2d-2         [-1, 64, 112, 112]             128
+              ReLU-3         [-1, 64, 112, 112]               0
+         MaxPool2d-4           [-1, 64, 56, 56]               0
+            Conv2d-5           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-6           [-1, 64, 56, 56]             128
+              ReLU-7           [-1, 64, 56, 56]               0
+            Conv2d-8           [-1, 64, 56, 56]          36,864
+       BatchNorm2d-9           [-1, 64, 56, 56]             128
+             ReLU-10           [-1, 64, 56, 56]               0
+       BasicBlock-11           [-1, 64, 56, 56]               0
+           Conv2d-12           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-13           [-1, 64, 56, 56]             128
+             ReLU-14           [-1, 64, 56, 56]               0
+           Conv2d-15           [-1, 64, 56, 56]          36,864
+      BatchNorm2d-16           [-1, 64, 56, 56]             128
+             ReLU-17           [-1, 64, 56, 56]               0
+       BasicBlock-18           [-1, 64, 56, 56]               0
+           Conv2d-19          [-1, 128, 28, 28]          73,728
+      BatchNorm2d-20          [-1, 128, 28, 28]             256
+             ReLU-21          [-1, 128, 28, 28]               0
+           Conv2d-22          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-23          [-1, 128, 28, 28]             256
+           Conv2d-24          [-1, 128, 28, 28]           8,192
+      BatchNorm2d-25          [-1, 128, 28, 28]             256
+             ReLU-26          [-1, 128, 28, 28]               0
+       BasicBlock-27          [-1, 128, 28, 28]               0
+           Conv2d-28          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-29          [-1, 128, 28, 28]             256
+             ReLU-30          [-1, 128, 28, 28]               0
+           Conv2d-31          [-1, 128, 28, 28]         147,456
+      BatchNorm2d-32          [-1, 128, 28, 28]             256
+             ReLU-33          [-1, 128, 28, 28]               0
+       BasicBlock-34          [-1, 128, 28, 28]               0
+           Conv2d-35          [-1, 256, 14, 14]         294,912
+      BatchNorm2d-36          [-1, 256, 14, 14]             512
+             ReLU-37          [-1, 256, 14, 14]               0
+           Conv2d-38          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-39          [-1, 256, 14, 14]             512
+           Conv2d-40          [-1, 256, 14, 14]          32,768
+      BatchNorm2d-41          [-1, 256, 14, 14]             512
+             ReLU-42          [-1, 256, 14, 14]               0
+       BasicBlock-43          [-1, 256, 14, 14]               0
+           Conv2d-44          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-45          [-1, 256, 14, 14]             512
+             ReLU-46          [-1, 256, 14, 14]               0
+           Conv2d-47          [-1, 256, 14, 14]         589,824
+      BatchNorm2d-48          [-1, 256, 14, 14]             512
+             ReLU-49          [-1, 256, 14, 14]               0
+       BasicBlock-50          [-1, 256, 14, 14]               0
+           Conv2d-51            [-1, 512, 7, 7]       1,179,648
+      BatchNorm2d-52            [-1, 512, 7, 7]           1,024
+             ReLU-53            [-1, 512, 7, 7]               0
+           Conv2d-54            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-55            [-1, 512, 7, 7]           1,024
+           Conv2d-56            [-1, 512, 7, 7]         131,072
+      BatchNorm2d-57            [-1, 512, 7, 7]           1,024
+             ReLU-58            [-1, 512, 7, 7]               0
+       BasicBlock-59            [-1, 512, 7, 7]               0
+           Conv2d-60            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-61            [-1, 512, 7, 7]           1,024
+             ReLU-62            [-1, 512, 7, 7]               0
+           Conv2d-63            [-1, 512, 7, 7]       2,359,296
+      BatchNorm2d-64            [-1, 512, 7, 7]           1,024
+             ReLU-65            [-1, 512, 7, 7]               0
+       BasicBlock-66            [-1, 512, 7, 7]               0
+AdaptiveAvgPool2d-67            [-1, 512, 1, 1]               0
+           Linear-68                   [-1, 10]           5,130
+================================================================
+Total params: 11,181,642
+Trainable params: 11,181,642
+Non-trainable params: 0
+----------------------------------------------------------------
+Input size (MB): 0.57
+Forward/backward pass size (MB): 62.79
+Params size (MB): 42.65
+Estimated Total Size (MB): 106.01
+----------------------------------------------------------------
+Epoch [1/10]  Loss: 0.2860  Acc: 0.8950
+Epoch [2/10]  Loss: 0.2662  Acc: 0.8990
+Epoch [3/10]  Loss: 0.2797  Acc: 0.9070
+Epoch [4/10]  Loss: 0.2915  Acc: 0.9000
+Epoch [5/10]  Loss: 0.2985  Acc: 0.9040
+Epoch [6/10]  Loss: 0.2760  Acc: 0.9150
+Epoch [7/10]  Loss: 0.3692  Acc: 0.8880
+Epoch [8/10]  Loss: 0.2790  Acc: 0.9240
+Epoch [9/10]  Loss: 0.3400  Acc: 0.9170
+Epoch [10/10]  Loss: 0.4453  Acc: 0.8980
+```
+
+<img width="1400" height="500" alt="resnet18_loss_acc_comparison" src="https://github.com/user-attachments/assets/e4b2f793-26e9-45f4-ae4b-d6dd9f8d9d4e" />
+
 
 
 ## 三、实验结果与分析
